@@ -1,51 +1,47 @@
-#!/usr/bin/env bun
 /**
- * kafka-cache-warmer - kafka cache warmer implementation for pre-populating consumer caches with predictive loading strategies
- * Built by Retsumdk
+ * Public API of kafka-cache-warmer.
+ *
+ * Built by Retsumdk.
  */
 
-import { Command } from "commander";
-import { existsSync, readFileSync } from "fs";
-import { join } from "path";
+// Contracts
+export type {
+  BackingLoader,
+  BatchedLoadResult,
+  CacheEntry,
+  CacheStats,
+  CacheStore,
+  ErrorPolicy,
+  KafkaMessage,
+  KafkaSource,
+  KeyScore,
+  PartitionPlan,
+  PredictStrategy,
+  WarmCycleReport,
+  WarmPlan,
+  WarmerConfig,
+  WarmerSnapshot,
+} from "./types.js";
+export { cacheKey, DEFAULT_CONFIG, VERSION } from "./types.js";
+export { WarmerError, describeError, errorExitCode } from "./errors.js";
+export type { WarmerErrorCode } from "./errors.js";
+export { fnv1a32, hashToUnit, mulberry32 } from "./hash.js";
 
-interface Config {
-  apiKey?: string;
-  baseUrl: string;
-  timeout: number;
-  retries: number;
-}
+// In-memory Kafka stand-in + cache
+export { InMemoryKafkaLog } from "./log.js";
+export type { InMemoryKafkaLogOptions } from "./log.js";
+export { MemoryCache } from "./cache/memory.js";
+export type { MemoryCacheOptions } from "./cache/memory.js";
 
-const DEFAULTS: Config = {
-  baseUrl: "https://api.example.com",
-  timeout: 30000,
-  retries: 3,
-};
+// Prediction + execution
+export { KeyTouchTracker, planKeys, predictHotKeys } from "./predictor.js";
+export { createBatchedLoader } from "./loader.js";
+export type { BatchedLoaderOptions } from "./loader.js";
+export { CacheWarmer } from "./warmer.js";
+export type { CacheWarmerOptions } from "./warmer.js";
 
-function loadConfig(): Config {
-  const cfgPath = join(process.cwd(), "config.json");
-  if (existsSync(cfgPath)) {
-    try {
-      return { ...DEFAULTS, ...JSON.parse(readFileSync(cfgPath, "utf-8")) };
-    } catch { /* ignore */ }
-  }
-  return { ...DEFAULTS };
-}
-
-async function main(cfg: Config) {
-  console.log(`[${name}] Connected to ${cfg.baseUrl}`);
-  console.log(`[${name}] Timeout: ${cfg.timeout}ms | Retries: ${cfg.retries}`);
-  // TODO: implement your logic here
-  console.log(`[${name}] Done.`);
-}
-
-const program = new Command();
-program.name("kafka-cache-warmer").description("kafka cache warmer implementation for pre-populating consumer caches with predictive loading strategies").version("1.0.0")
-  .option("-c, --config <path>", "Config file path", "config.json")
-  .option("-v, --verbose", "Verbose mode")
-  .action(async (opts) => {
-    const cfg = loadConfig();
-    if (opts.verbose) console.log("Verbose mode on");
-    try { await main(cfg); }
-    catch (e) { console.error(`Error: ${e}`); process.exit(1); }
-  });
-program.parse(process.argv);
+// Demo + CLI
+export { runDemo } from "./demo.js";
+export type { DemoOptions, DemoReport } from "./demo.js";
+export { main as runCli, parseArgs, run as runCommand, USAGE } from "./cli.js";
+export type { ParsedArgs } from "./cli.js";

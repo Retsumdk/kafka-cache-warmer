@@ -1,17 +1,58 @@
 {
   "name": "kafka-cache-warmer",
-  "description": "kafka cache warmer implementation for pre-populating consumer caches with predictive loading strategies",
   "version": "1.0.0",
+  "description": "Kafka cache warmer: pre-populates consumer caches with predictive hot-key loading (frequency, recency, and decayed hybrid strategies) so restarted consumers skip the cold-start miss storm",
+  "license": "MIT",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md"
+  ],
+  "bin": {
+    "kcw": "./dist/cli-run.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "kafka",
+    "cache",
+    "warmer",
+    "prewarming",
+    "hot-keys",
+    "predictive-loading",
+    "consumer",
+    "cold-start",
+    "lru",
+    "typescript"
+  ],
   "scripts": {
+    "build": "tsc",
     "test": "bun test",
-    "build": "tsc"
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "demo": "node dist/cli-run.js demo",
+    "prepare": "tsc"
   },
-  "dependencies": {
-    "commander": "^11.1.0"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Retsumdk/kafka-cache-warmer.git"
   },
+  "bugs": {
+    "url": "https://github.com/Retsumdk/kafka-cache-warmer/issues"
+  },
+  "homepage": "https://github.com/Retsumdk/kafka-cache-warmer#readme",
   "devDependencies": {
-    "bun-types": "^1.0.0",
-    "typescript": "^5.3.0"
+    "@types/node": "22",
+    "bun-types": "^1.4.3",
+    "typescript": "^5.7.2"
   }
 }
