@@ -27,7 +27,7 @@ jobs:
       - name: Build
         run: bun run build
 
-      - name: Demo smoke test (determinism: two runs must be identical)
+      - name: Demo smoke test (two runs must be identical)
         run: |
           bun run demo > /tmp/demo-1.json
           bun run demo > /tmp/demo-2.json
